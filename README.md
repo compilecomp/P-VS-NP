@@ -6,7 +6,7 @@ This repository holds the Lean 4 formalization of the P versus NP research campa
 - `goal.md` — the model's goal declaration GOAL-001 (revision 1.1): resolve P versus NP impartially, with the equality branch deliverable held to the campaign owner's solution requirement (a best case of O(1) and a worst case of O(N^2)).
 - `standard.md` — the CEP&CC engineering standard that binds every Lean artifact.
 - `doc standard.md` — the documentation standard.
-- `formal/` — the Lean project: the Complexity tree (ten modules moved byte-identical from the PRN repository's wave 1 revision 091cb51, verified by the recorded sha256 match) plus `Requirement.lean`, the equality branch solution requirement, all zero unproven obligations.
+- `formal/` — the Lean project: the Complexity tree (ten modules moved byte-identical from the PRN repository's wave 1 revision 091cb51, verified by the recorded sha256 match) plus `Requirement.lean` (the equality branch solution requirement) and `BruteForce.lean` (the brute force model), all zero unproven obligations.
 
 ## Layout of `formal/`
 
@@ -23,6 +23,7 @@ This repository holds the Lean 4 formalization of the P versus NP research campa
 | `PrnCore/Complexity/NTIME.lean` | The nondeterministic acceptance bridge. |
 | `PrnCore/Complexity/PEqualsNP.lean` | The P subset NP inclusion and the P differs NP problem statement. |
 | `PrnCore/Complexity/Requirement.lean` | The equality branch solution requirement (best case O(1), worst case O(N^2)) and its laws. |
+| `PrnCore/Complexity/BruteForce.lean` | The brute force model: the exhaustive search SAT decider with its total correctness, the evaluation count work measure, the exact best case (one evaluation) and worst case (the full enumeration), and the kernel checked verdict that the model fails the owner's O(N^2) worst case bound in the declared evaluation count work measure, in the variable count and formula size readings. |
 
 ## Build and gates
 
@@ -42,5 +43,6 @@ CI runs the same build and the same three zero-unproven-obligation gates on ever
 
 | Version | Description |
 |---|---|
+| 0.3.0 | Wave 3 (the brute force model): `BruteForce.lean` added — the exhaustive search decider with soundness, completeness, and the decider iff satisfiability; the evaluation count work measure with its bound, full count, and constant count laws; the best case family (one evaluation on a satisfiable member of every variable count) and the unsat family (the exact full enumeration count two to the v); and the exponential comparison laws that kernel check the model's failure of the owner's O(N^2) worst case bound in both the variable count and the formula size readings. |
 | 0.2.0 | Wave 2: the Complexity tree relocated byte-identical from the PRN repository (owner directive), the equality branch solution requirement module added (goal.md revision 1.1), and this repository's CI. |
 | 0.1.0 | Wave 1: the plan, the standards, and the goal declaration GOAL-001. |
