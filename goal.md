@@ -1,7 +1,7 @@
 # The Model's Goal: Resolve P versus NP
 
 **Document ID:** GOAL-001
-**Version:** 1.1
+**Version:** 1.2
 **Status:** Approved
 **Applicability:** The PRN reasoning system and every agent operating on the campaign
 **Governing plan:** `plan.md` (the campaign plan)
@@ -17,7 +17,7 @@ The goal is declared before any evaluation. No benchmark, confidence score, or e
 
 The goal covers the two terminal outcomes of `plan.md` section 1 and the nonterminal outcomes:
 
-1. **P equals NP:** a deterministic polynomial time algorithm for an NP complete problem, with a proof of total correctness and a worst case polynomial running time bound. By the campaign owner's wave 2 directive (2026-12-18), the deliverable algorithm for this outcome is held to the owner's solution requirement: a **best case of O(1)** and a **worst case of O(N^2)**, formalized as `cmpEqualitySolutionRequirement` in this repository's `formal/PrnCore/Complexity/Requirement.lean`. The requirement sharpens the deliverable without weakening the formal acceptance standard of `plan.md` section 7.9 and without biasing the model toward this outcome; a resolution of this outcome meeting the acceptance standard but not the owner's bound is an intermediate result toward the deliverable, not a completed deliverable.
+1. **P equals NP:** a deterministic polynomial time algorithm for an NP complete problem, with a proof of total correctness and a worst case polynomial running time bound. By the campaign owner's wave 2 directive (2026-12-18), the deliverable algorithm for this outcome is held to the owner's solution requirement: a **best case of O(1)** and a **worst case of O(N^2)**, formalized as `cmpEqualitySolutionRequirement` in this repository's `formal/PrnCore/Complexity/Requirement.lean`, and by the wave 4 model conformance amendment (2026-12-18, `plan.md` revision 1.2, section 3.7) held from that revision on in its explicit-machine form `cmpEqualityESolutionRequirement` (the explicit twin in the same module), because the wave 1 machine record's arbitrary-function transition reading lets a machine run unbounded computation inside its transitions at no cost in fuel, so the deliverable's bounds over that reading carry no algorithmic content, and the explicit-control machines are the repaired canonical model (the finding, the corrected demonstration, and the review round's verification are recorded in `plan.md` revision 1.2, section 3.7). The requirement sharpens the deliverable without weakening the formal acceptance standard of `plan.md` section 7.9 and without biasing the model toward this outcome; a resolution of this outcome meeting the acceptance standard but not the owner's bound is an intermediate result toward the deliverable, not a completed deliverable.
 2. **P differs from NP:** a language in NP proved to lie outside P; because SAT is NP complete, proving SAT has no deterministic polynomial time decision algorithm is sufficient.
 3. **Nonterminal outcomes:** unconditional lower bounds, new algorithms, new proof techniques, new reductions, structural theorems, and rigorously verified intermediate results.
 
@@ -74,3 +74,4 @@ The model operates on the campaign as follows.
 |---|---|
 | 1.0 | Initial declaration: the campaign goal, the formal path, the wave discipline, and the training objective wiring. |
 | 1.1 | The campaign owner's wave 2 directives recorded: the equality branch deliverable requirement (a best case of O(1) and a worst case of O(N^2), formalized as `cmpEqualitySolutionRequirement`), and the formal path relocated to this repository's Lean project (the Complexity tree moved byte-identical from the PRN repository). The impartiality clause and the formal acceptance standard are unchanged. |
+| 1.2 | The wave 4 model conformance amendment recorded (`plan.md` revision 1.2, section 3.7): the canonical machine model is the explicit-control machine (`formal/PrnCore/Complexity/Explicit.lean`), the campaign questions over it are `cmpEPEqualsNP` and `cmpEPDiffersNP`, and the outcome 1 deliverable requirement is held in the explicit form `cmpEqualityESolutionRequirement`. The goal itself, the impartiality clause, and the formal acceptance standard are unchanged; the finding that forced the model repair is recorded in `plan.md` section 3.7 and the campaign record. |
