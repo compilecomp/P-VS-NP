@@ -1,0 +1,41 @@
+# CEP:FILE: .github/workflows/ci.yml
+# CEP:WHAT: The continuous integration workflow of the campaign Lean repository: installs the elan toolchain manager and the pinned Lean 4 toolchain, builds the whole formalization through the root module, and runs the three zero unproven obligation gates on the tree (the sorry grep, the native_decide grep beyond the disclosed set, and the axiom declaration grep).
+# CEP:WHY: plan.md section 7.9 (the formal acceptance standard) requires the Lean kernel's acceptance with zero unproven obligations and an audited axiom inventory for every formally proven claim, and goal.md requirement 4 requires every wave to end with all gates green; this workflow is the single place those contracts execute mechanically on this repository, mirroring the lean-formal job of the PRN repository's CI so the moved tree keeps the gate shape it was held to before the relocation (the native_decide grep carries no disclosed-set allowance here because the campaign tree's disclosed set is empty; all three greps scan the module directory and the root module).
+# CEP:CLASS: CEP-2
+# CEP:STATUS: complete
+# CEP:FAILURE: any job failure fails the push; the build fails on any compile error, and each obligation gate fails the job when its grep finds a live obligation.
+# CEP:ASSUMES: GitHub Actions runners with network access to install elan and the pinned Lean toolchain (leanprover/lean4:v4.37.0); the repository carries no Python, so there is no Python job.
+# CEP:COST: one CI runner; the Lean build is about one minute with the pinned toolchain.
+# CEP:EVIDENCE: the workflow file itself; the same commands run green in the wave 2 working record before the push.
+# CEP:SECURITY: no secrets are used; the workflow checks out public dependencies only.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lean-formal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and the pinned Lean toolchain
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.0
+      - name: Build the formalization (FV gate part one)
+        run: |
+          cd formal
+          lake build PrnCore
+      - name: Zero unproven obligations (FV gate part two)
+        run: |
+          cd formal
+          ! grep -rn "sorry" PrnCore PrnCore.lean --include="*.lean" | grep -vE ":[0-9]+:(--|/-|#|CEP:)" || exit 1
+          ! grep -rn "native_decide" PrnCore PrnCore.lean --include="*.lean" | grep -vE ":[0-9]+:(--|/-|#|CEP:)" || exit 1
+          ! grep -rn "^axiom " PrnCore PrnCore.lean --include="*.lean" || exit 1

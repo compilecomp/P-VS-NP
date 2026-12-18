@@ -1,7 +1,7 @@
 # The Model's Goal: Resolve P versus NP
 
 **Document ID:** GOAL-001
-**Version:** 1.0
+**Version:** 1.1
 **Status:** Approved
 **Applicability:** The PRN reasoning system and every agent operating on the campaign
 **Governing plan:** `plan.md` (the campaign plan)
@@ -17,7 +17,7 @@ The goal is declared before any evaluation. No benchmark, confidence score, or e
 
 The goal covers the two terminal outcomes of `plan.md` section 1 and the nonterminal outcomes:
 
-1. **P equals NP:** a deterministic polynomial time algorithm for an NP complete problem, with a proof of total correctness and a worst case polynomial running time bound.
+1. **P equals NP:** a deterministic polynomial time algorithm for an NP complete problem, with a proof of total correctness and a worst case polynomial running time bound. By the campaign owner's wave 2 directive (2026-12-18), the deliverable algorithm for this outcome is held to the owner's solution requirement: a **best case of O(1)** and a **worst case of O(N^2)**, formalized as `cmpEqualitySolutionRequirement` in this repository's `formal/PrnCore/Complexity/Requirement.lean`. The requirement sharpens the deliverable without weakening the formal acceptance standard of `plan.md` section 7.9 and without biasing the model toward this outcome; a resolution of this outcome meeting the acceptance standard but not the owner's bound is an intermediate result toward the deliverable, not a completed deliverable.
 2. **P differs from NP:** a language in NP proved to lie outside P; because SAT is NP complete, proving SAT has no deterministic polynomial time decision algorithm is sufficient.
 3. **Nonterminal outcomes:** unconditional lower bounds, new algorithms, new proof techniques, new reductions, structural theorems, and rigorously verified intermediate results.
 
@@ -38,7 +38,7 @@ The goal binds the model impartially. The model must not prefer either outcome, 
 The model operates on the campaign as follows.
 
 1. **Target.** Direct every research capability of PRN at the campaign question of `plan.md` section 1, with SAT as the canonical problem target of `plan.md` section 4.
-2. **Formal path.** Build the formalization in the Lean 4 project of the PRN repository along the layer roadmap of `plan.md` section 7: foundation, complexity, verifier, reductions, SAT, circuits, proof complexity, and barriers. Lean first in every wave: definitions and theorems land in the formal tree with zero unproven obligations before the implementation and documentation waves follow.
+2. **Formal path.** Build the formalization in the Lean 4 project of this repository (the campaign Lean repository, `formal/`) along the layer roadmap of `plan.md` section 7: foundation, complexity, verifier, reductions, SAT, circuits, proof complexity, and barriers. The Complexity tree built and reviewed in the PRN repository's wave 1 lives here byte-identical by the campaign owner's wave 2 relocation directive (2026-12-18), and every later formal wave builds in this repository. Lean first in every wave: definitions and theorems land in the formal tree with zero unproven obligations before the implementation and documentation waves follow.
 3. **Execution order.** Follow `plan.md` section 14 exactly: create and approve the campaign plan, capture the baseline, inspect the existing formal tree and dependencies for reuse, then strings, machines, polynomial bounds, P and NP, verifiers and the NP characterization, reductions, Boolean formulas and SAT, SAT in NP, Cook-Levin, the SAT completeness and the P equals NP iff SAT in P equivalence, the classical-results reproduction suite, and then the three parallel research directions of `plan.md` section 5.
 4. **Evidence rules.** Every hypothesis and result follows the record format of `plan.md` section 10 with its controlled statuses. Experiments never establish asymptotic claims. Barrier analysis of `plan.md` section 6 is mandatory for serious lower bound approaches.
 5. **Waves.** Work arrives in waves. Every wave: read the whole rules first, build Lean first with five agents where the work divides, test, review with five agents against the standards, fix every finding no matter how minor, run every gate, and push the repository at the end of the wave.
@@ -65,10 +65,12 @@ The model operates on the campaign as follows.
 1. `plan.md`, the governing campaign plan (sections cited above).
 2. `standard.md`, CEP&CC 0.4 (chapters 10, 35, and 54 bind every Lean artifact).
 3. `doc standard.md`, DOC-001, the documentation standard.
-4. The PRN repository: `formal/PrnCore/Complexity/` (the campaign's formal tree), `docs/campaign.md` (the campaign record and ledger), and `prn_core/si/goal.py` (the declared SI capability goal record, distinct from this research goal).
+4. This repository: `formal/PrnCore/Complexity/` (the campaign's formal tree, relocated here byte-identical from the PRN repository's wave 1 revision by the owner's wave 2 directive) and `formal/PrnCore/Complexity/Requirement.lean` (the equality branch solution requirement of section 2 item 1).
+5. The PRN repository: `docs/campaign.md` (the campaign record and ledger), `docs/weights/` (the trained hypothesis model parameters of requirement 7), and `prn_core/si/goal.py` (the declared SI capability goal record, distinct from this research goal).
 
 ## 8. Revision history
 
 | Version | Description |
 |---|---|
 | 1.0 | Initial declaration: the campaign goal, the formal path, the wave discipline, and the training objective wiring. |
+| 1.1 | The campaign owner's wave 2 directives recorded: the equality branch deliverable requirement (a best case of O(1) and a worst case of O(N^2), formalized as `cmpEqualitySolutionRequirement`), and the formal path relocated to this repository's Lean project (the Complexity tree moved byte-identical from the PRN repository). The impartiality clause and the formal acceptance standard are unchanged. |
